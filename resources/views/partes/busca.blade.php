@@ -1,0 +1,1 @@
+<form class="busca" action="{{ route('busca') }}" role="search"><div class="ac" style="flex:1;display:flex;min-width:0"><input name="q" value="{{ $q ?? '' }}" placeholder="Procure uma palavra" aria-label="Palavra" data-sug="{{ route('sugestoes') }}" data-ir @if($foco ?? false) autofocus @endif></div><button>Buscar</button></form>

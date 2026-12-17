@@ -1,0 +1,8 @@
+@extends('layouts.app') @section('titulo', 'Grafia antiga e flexões')
+@section('content')
+<h1>Grafia antiga e flexões</h1>
+<div class="grade dois"><form class="cartao"><h2>Atualizar a grafia</h2><label for="q">Palavras ou frase em grafia antiga</label><textarea id="q" name="q" rows="3" placeholder="naçaõ, pharmacia, caualos, hontem">{{ $q }}</textarea><p class="peq fraco" style="margin-top:6px">O sistema iguala ph/f, y/i, u/v, letras dobradas, til e outras oscilações e compara com 1,38 milhão de formas atuais.</p><button class="bt">Atualizar</button></form>
+<form class="cartao"><h2>Ver flexões</h2><label for="lema">Palavra na forma de dicionário</label><input id="lema" name="lema" value="{{ $lema }}" placeholder="dizer"><p class="peq fraco" style="margin-top:6px">Verbo no infinitivo, nome no singular.</p><button class="bt">Listar</button></form></div>
+@if($res)<div class="cartao rola"><h2>Resultado</h2><table><thead><tr><th>No texto</th><th>Hoje</th><th>Lema</th></tr></thead><tbody>@foreach($res as $r)<tr><td><b>{{ $r['p'] }}</b></td><td>@if($r['atual'])<span class="fraco">já é a grafia atual</span>@else{{ implode(', ', array_keys($r['formas'])) ?: 'não reconhecida' }}@endif</td><td>@foreach(collect($r['formas'])->flatten()->unique()->take(8) as $l)@isset($r['ids'][$l])<a href="{{ route('verbete', $r['ids'][$l]) }}">{{ $l }}</a>@else{{ $l }}@endisset @if(!$loop->last), @endif @endforeach</td></tr>@endforeach</tbody></table></div>@endif
+@if($flex !== null)<div class="cartao"><h2>Flexões de {{ $lema }}</h2>@if($flex->isEmpty())<p>Não encontrei “{{ $lema }}” na lista. Use a forma de dicionário.</p>@else<ul class="colunas">@foreach($flex as $x)<li>{{ $x }}</li>@endforeach</ul>@endif</div>@endif
+@endsection

@@ -1,0 +1,8 @@
+@extends('layouts.app') @section('titulo', $o->titulo) @php use App\Support\Corpus; @endphp
+@section('content')
+<p><a href="{{ route('obra', $o) }}">Ficha da obra</a></p><h1>{{ $o->titulo }}</h1><p class="fraco">{{ $o->referencia() }}</p>
+<form class="cartao acoes"><input name="destaque" value="{{ $destaque }}" placeholder="Destacar palavra no texto" aria-label="Destacar palavra" style="max-width:300px"><button class="bt leve">Destacar</button><a href="{{ route('concordanciador', ['obra' => $o->id, 'q' => $destaque]) }}">Procurar no Concordanciador</a></form>
+@can('nivel', 3)<p class="dica">Para datar uma palavra: selecione-a com o mouse e clique em “Datar” no trecho.</p>@endcan
+<div class="cartao leitura">@foreach($cs as $c)<p id="c{{ $c->id }}" @if((int) request('ctx') === $c->id) style="background:var(--creme)" @endif>{!! Corpus::exibir($c->conteudo, $destaque) !!} @if($c->atestacoes_count)<span class="etq cinza" title="Palavras deste trecho já datadas">{{ $c->atestacoes_count }} {{ $c->atestacoes_count === 1 ? 'datada' : 'datadas' }}</span>@endif @can('nivel', 3)<a class="etq ouro datar" href="{{ route('ficha', ['contexto' => $c->id]) }}">datar</a>@endcan</p>@endforeach</div>{{ $cs->links() }}
+@endsection
+@push('js')<script>document.querySelectorAll('.datar').forEach(a=>a.addEventListener('mousedown',()=>{const s=String(getSelection()).trim();if(s&&s.length<80&&!s.includes('\n')){const u=new URL(a.href);u.searchParams.set('forma',s);a.href=u}}));const c=new URLSearchParams(location.search).get('ctx');c&&document.getElementById('c'+c)?.scrollIntoView({block:'center'})</script>@endpush

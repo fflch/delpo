@@ -44,15 +44,6 @@ services:
       PMA_PASSWORD: delpo
     networks:
       - delpo-network
-      
-  selenium:
-    image: selenium/standalone-chrome
-    container_name: delpo_selenium
-    ports:
-      - "7900:7900"
-    networks:
-      - delpo-network
-    shm_size: 2gb
 
   # No /etc/hosts do seu computador colocar a linha `127.0.0.1 auth.local` 
   # particularidades do protocolo oAuth1 usado na USP
