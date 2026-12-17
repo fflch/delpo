@@ -1,0 +1,12 @@
+@extends('layouts.app') @section('titulo', 'Corrigir vínculo')
+@section('content')
+<p><a href="{{ route('pendencias') }}">Pendências</a></p><h1>A que palavra pertence “{{ $v->forma }}”?</h1>
+<div class="cartao">@foreach($v->atestacoes as $at)@include('partes.abona')@endforeach</div>
+<form class="cartao" method="post" action="{{ route('variante.salvar', $v) }}" id="fv" data-partes="{{ url('trabalho/lemas') }}">@csrf @method('put')
+@if($sugestoes->isNotEmpty())<p class="acoes">@foreach($sugestoes as $s)<button class="bt mini leve" type="button" data-lema="{{ $s->id }}" data-nome="{{ $s->lema }}">{{ $s->lema }}</button>@endforeach</p>@endif
+<div class="campos"><div class="campo"><label for="lema">Lema *</label><div class="ac"><input id="lema" name="lema" required data-sug="{{ route('sugestoes') }}" value="{{ old('lema', $v->lema?->lema) }}"></div></div>
+<div class="campo"><label for="acepcao_id">Acepção</label><select id="acepcao_id" name="acepcao_id"><option value="">Sem acepção definida</option>@foreach($v->lema?->acepcoes ?? [] as $a)<option value="{{ $a->id }}" @selected($a->id === $v->acepcao_id)>{{ $a->ordem }}. {{ \Illuminate\Support\Str::limit(strip_tags((string) $a->definicao) ?: $a->classe_sem ?: 'sem definição', 70) }}</option>@endforeach</select></div>
+<div class="campo"><label for="flexao_forma">Grafia atual</label><input id="flexao_forma" name="flexao_forma" value="{{ old('flexao_forma', $v->flexao?->forma) }}"></div>
+<div class="campo"><label for="flexao_classe">Flexão</label><select id="flexao_classe" name="flexao_classe"><option value="">—</option>@php $cl = old('flexao_classe', $v->flexao?->classificacao); @endphp @if($cl && !collect($flexoes)->flatten()->contains($cl))<option selected>{{ $cl }}</option>@endif @foreach($flexoes as $g => $fs)<optgroup label="{{ $g }}">@foreach($fs as $x)<option @selected($cl === $x)>{{ $x }}</option>@endforeach</optgroup>@endforeach</select></div></div><button class="bt">Gravar vínculo</button></form>
+@endsection
+@push('js')<script>(()=>{const{$,$$}=DELPO,f=$('#fv'),n=$('#lema'),ac=$('#acepcao_id');async function c(i,t){if(t)n.value=t;ac.length=1;const r=await(await fetch(f.dataset.partes+'/'+i+'/partes',{headers:{Accept:'application/json'}})).json();r.acepcoes.forEach(a=>ac.add(new Option(a.texto,a.id)))}n.addEventListener('escolha',e=>c(e.detail.id));n.addEventListener('input',()=>ac.length=1);$$('[data-lema]').forEach(b=>b.onclick=()=>c(b.dataset.lema,b.dataset.nome))})()</script>@endpush

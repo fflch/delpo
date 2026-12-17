@@ -2,29 +2,30 @@
 
 namespace App\Providers;
 
+use App\Models\Pagina;
+use App\Services\Auditoria;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\Facades\URL;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
-    /**
-     * Register any application services.
-     */
-    public function register(): void
-    {
-        Gate::define('admin', function ($user){
-            $admins = explode(',', trim(config('delpo.admins')));
-            return in_array($user->codpes, $admins);
-        });
-    }
-
-    /**
-     * Bootstrap any application services.
-     */
     public function boot(): void
     {
-        if (\App::environment('production')) {
-            \URL::forceScheme('https');
+        Gate::define('admin', fn ($user) => $user->nivel() >= 5);
+        Gate::define('nivel', fn ($user, $n) => $user->nivel() >= (int) $n);
+
+        Auditoria::observar();
+
+        // o menu Sobre vem das páginas cadastradas
+        View::composer(['layouts.app', 'pagina'], fn ($v) => $v->with('menuPaginas', once(fn () => Pagina::menu())));
+
+        Paginator::defaultView('partes.paginacao');
+
+        if ($this->app->environment('production')) {
+            URL::forceScheme('https');
         }
     }
 }

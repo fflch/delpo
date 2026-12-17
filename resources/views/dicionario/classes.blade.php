@@ -1,0 +1,7 @@
+@extends('layouts.app') @section('titulo', 'Classes semânticas')
+@section('content')
+<h1>Classes semânticas</h1><p class="intro">Cada acepção recebe uma palavra-chave de significado. A classificação do manual divide o mundo em biofatos (natureza), manufatos (coisas feitas), sociofatos (vida social) e psicofatos (mente). As fichas usam também uma lista mais detalhada, no fim da página.</p>
+@foreach(['Biofatos', 'Manufatos', 'Sociofatos', 'Psicofatos', 'Nomes próprios'] as $g) @if($cs->has($g))
+<section class="cartao"><h2>{{ $g }}</h2>@foreach($cs[$g]->sortBy('codigo', SORT_NATURAL) as $c)@if(!str_contains((string) $c->codigo, '.'))<p>{{ ucfirst((string) $c->definicao) }}</p>@else<details class="mais" style="margin-bottom:6px"><summary>{{ $c->nome }}@if($c->n_acepcoes) <a class="etq" href="{{ route('busca.avancada', ['semantica' => $c->nome]) }}">{{ $c->n_acepcoes }} acepções</a>@endif</summary><p style="margin:6px 0 10px 18px">{{ ucfirst((string) $c->definicao) }}@if($c->especificos)<br><span class="fraco peq">{{ $c->especificos }}</span>@endif</p></details>@endif @endforeach</section>@endif @endforeach
+@if($o = $cs['Em uso nas fichas'] ?? null)<section class="cartao"><h2>Lista usada nas fichas</h2><ul class="nuvem">@foreach($o->where('n_acepcoes', '>', 0)->sortByDesc('n_acepcoes') as $c)<li><a class="etq" href="{{ route('busca.avancada', ['semantica' => $c->nome]) }}">{{ $c->nome }} {{ $c->n_acepcoes }}</a></li>@endforeach</ul></section>@endif
+@endsection

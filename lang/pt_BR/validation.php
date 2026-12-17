@@ -1,0 +1,26 @@
+<?php
+
+return [
+    'required' => 'Preencha o campo :attribute.',
+    'required_without' => 'Preencha o campo :attribute.',
+    'string' => 'O campo :attribute deve ser um texto.',
+    'integer' => 'O campo :attribute deve ser um número inteiro.',
+    'numeric' => 'O campo :attribute deve ser um número.',
+    'boolean' => 'O campo :attribute deve ser sim ou não.',
+    'array' => 'O campo :attribute tem formato inválido.',
+    'email' => 'Digite um e-mail válido.',
+    'exists' => 'O registro escolhido em :attribute não existe mais.',
+    'unique' => 'Já existe um registro com este valor em :attribute.',
+    'in' => 'A opção escolhida em :attribute não é válida.',
+    'regex' => 'O campo :attribute tem formato inválido.',
+    'alpha_dash' => 'O campo :attribute só aceita letras sem acento, números e hífen.',
+    'file' => 'O campo :attribute deve ser um arquivo.',
+    'mimes' => 'O arquivo deve ser do tipo :values.',
+    'uploaded' => 'O arquivo não pôde ser enviado. Talvez seja grande demais.',
+    'digits_between' => 'O campo :attribute deve ter de :min a :max algarismos.',
+    'url' => 'Digite um endereço válido.',
+    'max' => ['string' => 'O campo :attribute passa do limite de :max caracteres.', 'numeric' => 'O campo :attribute deve ser no máximo :max.', 'file' => 'O arquivo passa de :max KB.', 'array' => 'Escolha no máximo :max itens.'],
+    'min' => ['string' => 'O campo :attribute precisa de ao menos :min caracteres.', 'numeric' => 'O campo :attribute deve ser no mínimo :min.', 'file' => 'O arquivo tem menos de :min KB.', 'array' => 'Escolha ao menos :min itens.'],
+    'attributes' => ['titulo' => 'título', 'data_txt' => 'data em que foi escrito', 'forma' => 'palavra como está no texto', 'definicao' => 'definição', 'lema_novo' => 'forma de dicionário', 'colaborador' => 'nome', 'obra_id' => 'obra', 'acepcao_id' => 'acepção',
+        'flexao_id' => 'flexão', 'email' => 'e-mail', 'codpes' => 'número USP', 'name' => 'nome', 'nivel' => 'nível', 'conteudo' => 'conteúdo', 'slug' => 'endereço', 'lingua' => 'língua'],
+];

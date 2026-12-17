@@ -1,0 +1,6 @@
+@extends('layouts.app') @section('titulo', 'Quem fez') @php $f = fn ($x) => number_format($x, 0, ',', '.'); @endphp
+@section('content')
+<h1>Quem datou e inseriu os textos</h1><div class="abas"><a href="{{ route('produtividade') }}" @if(!$ano) aria-current="true" @endif>Todos os anos</a>@foreach($anos as $a => $n)<a href="{{ route('produtividade', ['ano' => $a]) }}" @if($ano === (int) $a) aria-current="true" @endif>{{ $a }} <b>{{ $f($n) }}</b></a>@endforeach</div>
+<div class="cartao rola"><h2>Datações</h2><table><thead><tr><th>Pessoa</th><th class="num">Datações</th><th class="num">Obras</th><th>Período</th></tr></thead><tbody>@foreach($pessoas as $p)<tr><td>{{ $p->colaborador }}</td><td class="num">{{ $f($p->n) }}</td><td class="num">{{ $p->obras }}</td><td>{{ $p->de ? date('m/Y', strtotime($p->de)) : '' }} a {{ $p->ate ? date('m/Y', strtotime($p->ate)) : '' }}</td></tr>@endforeach</tbody></table></div>
+<div class="cartao rola"><h2>Textos inseridos no corpus</h2><table><thead><tr><th>Pessoa</th><th class="num">Obras</th><th class="num">Palavras</th></tr></thead><tbody>@foreach($inseriu as $p)<tr><td>{{ $p->p }}</td><td class="num">{{ $p->n }}</td><td class="num">{{ $f($p->w) }}</td></tr>@endforeach</tbody></table></div>
+@endsection
